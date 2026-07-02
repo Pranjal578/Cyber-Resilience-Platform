@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+/* ─── CSS Custom Properties ─────────────────────────────────────────────── */
+:root {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-mono), 'JetBrains Mono', monospace;
+
+  /* Brand palette */
+  --clr-bg:          #060d1a;
+  --clr-surface:     rgba(255,255,255,0.03);
+  --clr-border:      rgba(255,255,255,0.08);
+  --clr-blue:        #0a84ff;
+  --clr-violet:      #bf5af2;
+  --clr-red:         #ff2d55;
+  --clr-orange:      #ff9500;
+  --clr-yellow:      #ffcc00;
+  --clr-green:       #34c759;
+  --clr-cyan:        #32d2fe;
+}
+
+/* ─── Reset ──────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--clr-bg);
+  color: #fff;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Scrollbar (WebKit) ──────────────────────────────────────────────────  */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+
+/* ─── Keyframes ──────────────────────────────────────────────────────────── */
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeSlideDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-ring {
+  0%   { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(60px) rotate(0deg); }
+  to   { transform: rotate(360deg) translateX(60px) rotate(-360deg); }
+}
+
+@keyframes particle-flow {
+  0%   { stroke-dashoffset: 1000; opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 4px 1px rgba(10, 132, 255, 0.3); }
+  50%       { box-shadow: 0 0 16px 4px rgba(10, 132, 255, 0.7); }
+}
+
+@keyframes alert-slide-in {
+  from { opacity: 0; transform: translateY(-100%); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes node-danger-pulse {
+  0%, 100% { filter: drop-shadow(0 0 2px rgba(255,45,85,0.4)); }
+  50%       { filter: drop-shadow(0 0 12px rgba(255,45,85,1.0)); }
+}
+
+/* ─── Utility classes ────────────────────────────────────────────────────── */
+.animate-fade-slide { animation: fadeSlide 0.4s ease forwards; }
+
+.glass {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.text-gradient-blue {
+  background: linear-gradient(135deg, #0a84ff, #bf5af2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.threat-critical { color: var(--clr-red); }
+.threat-high     { color: var(--clr-orange); }
+.threat-medium   { color: var(--clr-yellow); }
+.threat-low      { color: var(--clr-green); }
+.threat-info     { color: var(--clr-blue); }
+
+/* Scrollbar utilities (Tailwind plugin alternative) */
+.scrollbar-thin::-webkit-scrollbar       { width: 3px; }
+.scrollbar-track-transparent::-webkit-scrollbar-track { background: transparent; }
+.scrollbar-thumb-white\/10::-webkit-scrollbar-thumb   { background: rgba(255,255,255,0.1); border-radius: 9999px; }
+
+/* ECharts container reset */
+.echarts-for-react { display: block !important; }
+
+/* ─── Navigation utilities ───────────────────────────────────────────────── */
+.nav-link {
+  position: relative;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  padding: 0.3rem 0.6rem;
+  border-radius: 0.5rem;
+  transition: color 0.2s, background 0.2s;
+}
+.nav-link:hover { color: rgba(255,255,255,0.8); background: rgba(255,255,255,0.05); }
+.nav-link.active { color: #fff; background: rgba(10,132,255,0.15); }
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; left: 50%;
+  transform: translateX(-50%);
+  width: 60%; height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #0a84ff, #bf5af2);
+}
+
+/* Alert banner */
+.animate-alert-slide-in { animation: alert-slide-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-glow-pulse      { animation: glow-pulse 2s ease-in-out infinite; }
+.animate-node-danger     { animation: node-danger-pulse 1.5s ease-in-out infinite; }
+.animate-fade-slide-down { animation: fadeSlideDown 0.3s ease forwards; }
+
+
+/* ECharts container reset */
+.echarts-for-react { display: block !important; }
