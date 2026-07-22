@@ -208,40 +208,6 @@ function NodeDetailPanel({
   );
 }
 
-// ─── Summary stats ────────────────────────────────────────────────────────────
-
-function GraphStats({
-  nodes,
-  edges,
-}: {
-  nodes: GraphNode[];
-  edges: GraphEdge[];
-}) {
-  const compromised    = nodes.filter(n => n.compromised).length;
-  const activeAttacks  = edges.filter(e => e.active).length;
-  const lateralMoves   = edges.filter(e => e.type === 'lateral').length;
-  const criticalNodes  = nodes.filter(n => n.severity === 'CRITICAL').length;
-
-  const stats = [
-    { label: 'Nodes',        value: nodes.length,  color: 'text-white/70' },
-    { label: 'Compromised',  value: compromised,   color: 'text-red-400'  },
-    { label: 'Active Attacks',value: activeAttacks, color: 'text-orange-400'},
-    { label: 'Lateral Moves',value: lateralMoves,  color: 'text-yellow-400'},
-    { label: 'Critical',     value: criticalNodes, color: 'text-red-400'  },
-  ];
-
-  return (
-    <div className="flex items-center gap-4">
-      {stats.map(s => (
-        <div key={s.label} className="text-center">
-          <p className={`text-lg font-bold font-mono ${s.color}`}>{s.value}</p>
-          <p className="text-[9px] text-white/30 uppercase tracking-wider">{s.label}</p>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default function GraphPage() {
